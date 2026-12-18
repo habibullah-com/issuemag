@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Demo Islamic ad for the download screen. Render: ?d = 2400x1200 (desktop), ?m = 1200x1200 (phone) -> site/assets/ads/demo-quran-{d,m}.jpg -->
+<html lang="bn"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"LP Kartik";src:url("../site/fonts/LPKartik-Bold.woff2") format("woff2");font-weight:700}
+  *{box-sizing:border-box;margin:0}
+  body{position:relative;overflow:hidden;width:2400px;height:1200px;background:radial-gradient(70% 120% at 74% 50%,#0f6b55 0%,#07473a 42%,#03271f 100%);color:#fff;font-family:"Hind Siliguri",sans-serif}
+  svg{position:absolute;display:block;overflow:visible}
+  .pat{inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3),#000 70%);mask:linear-gradient(90deg,rgba(0,0,0,.3),#000 70%)}
+  .art{right:120px;top:80px;height:1060px;width:1060px}
+  .tx{position:absolute;left:170px;top:50%;transform:translateY(-50%);width:1130px}
+  .k{font-size:44px;font-weight:600;color:#f0cf86}
+  h1{font-family:"LP Kartik";font-size:168px;line-height:1.16;font-weight:700;margin-top:14px}
+  h1 span{display:block;color:#f6d58b}
+  p{font-size:50px;line-height:1.5;font-weight:500;margin-top:24px;color:#e3f1ec}
+  .b{display:inline-block;margin-top:44px;padding:24px 58px;border-radius:99px;background:#f0c66a;color:#03271f;font-size:48px;font-weight:700}
+  body.m{width:1200px;height:1200px;background:radial-gradient(90% 70% at 50% 26%,#0f6b55 0%,#07473a 46%,#03271f 100%)}
+  .m .pat{-webkit-mask:linear-gradient(#000,rgba(0,0,0,.25));mask:linear-gradient(#000,rgba(0,0,0,.25))}
+  .m .art{right:310px;top:10px;width:580px;height:580px}
+  .m .tx{left:0;top:auto;bottom:62px;transform:none;width:100%;text-align:center}
+  .m .k{font-size:38px}.m h1{font-size:112px;margin-top:4px}.m p{font-size:42px;margin-top:10px}.m .b{font-size:42px;padding:18px 50px;margin-top:22px}
+</style></head><body>
+<svg class="pat"><defs>
+  <pattern id="g" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e9c777" stroke-width="1.8" opacity=".2">
+    <rect x="40" y="40" width="70" height="70"/><rect x="40" y="40" width="70" height="70" transform="rotate(45 75 75)"/>
+    <path d="M75 25.5V0M75 124.5V150M25.5 75H0M124.5 75H150M40 40 0 0M110 40 150 0M40 110 0 150M110 110 150 150"/><circle cx="75" cy="75" r="17"/>
+    <path d="M0 22 22 0M128 0 150 22M0 128 22 150M128 150 150 128"/></g></pattern></defs>
+  <rect width="100%" height="100%" fill="url(#g)"/></svg>
+
+<svg class="art" viewBox="0 0 1000 1000"><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062b3d"/><stop offset=".45" stop-color="#14636b"/><stop offset=".74" stop-color="#e8a95a"/><stop offset="1" stop-color="#f7d89a"/></linearGradient>
+  <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe6ad"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#f6d58b"/></linearGradient>
+  <radialGradient id="gl"><stop offset="0" stop-color="#ffe9ac" stop-opacity=".95"/><stop offset="1" stop-color="#ffd570" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ecdcb8"/></linearGradient>
+  <path id="arch" d="M180 960V430C180 250 400 220 500 60C600 220 820 250 820 430V960Z"/>
+  <clipPath id="c"><use href="#arch"/></clipPath>
+  <path id="dome" d="M-100 0C-128 -62 -70 -112 0 -168C70 -112 128 -62 100 0Z"/>
+  <g id="fin"><path d="M-3 0V-46H3V0Z"/><circle cy="-30" r="8"/><path d="M10 -74A17 17 0 1 1 -10 -74A13 13 0 1 0 10 -74Z"/></g>
+  <g id="mina"><path d="M-21 0V-300H21V0Z"/><path d="M-34 -300H34V-318H-34ZM-30 -180H30V-194H-30Z"/><path d="M-16 -318V-372H16V-318Z"/><use href="#dome" transform="translate(0 -372) scale(.21 .3)"/><use href="#fin" transform="translate(0 -418) scale(.62)"/></g>
+  <g id="lan"><path d="M0 -400V-64" stroke="#e9c777" stroke-width="4"/><circle r="120" fill="url(#gl)" opacity=".5"/>
+    <path d="M-12 -64H12L34 -34H-34Z" fill="url(#au)"/><path d="M-34 -34H34L44 26L24 62H-24L-44 26Z" fill="#ffe49a" stroke="url(#au)" stroke-width="7"/>
+    <path d="M-13 -34 -17 26 -9 62M13 -34 17 26 9 62M-44 26H44" fill="none" stroke="#c98f2e" stroke-width="5"/><path d="M-24 62H24L14 78H-14Z" fill="url(#au)"/><circle cy="88" r="8" fill="url(#au)"/></g>
+</defs>
+  <use href="#arch" fill="none" stroke="url(#au)" stroke-width="44"/><use href="#arch" fill="none" stroke="#03271f" stroke-width="26"/><use href="#arch" fill="none" stroke="url(#au)" stroke-width="7"/>
+  <g clip-path="url(#c)"><rect width="1000" height="1000" fill="url(#sky)"/>
+    <g fill="#fff"><circle cx="390" cy="330" r="4"/><circle cx="640" cy="270" r="5"/><circle cx="700" cy="390" r="4"/><circle cx="290" cy="420" r="5"/><circle cx="460" cy="230" r="4"/><circle cx="745" cy="480" r="3"/><circle cx="250" cy="510" r="3"/><circle cx="560" cy="205" r="3"/></g>
+    <path d="M556 372A74 74 0 1 1 476 262A58 58 0 1 0 556 372Z" fill="#fdeebf" transform="rotate(-14 500 320)"/>
+    <circle cx="500" cy="760" r="330" fill="url(#gl)" opacity=".7"/>
+    <g fill="#0d5950" opacity=".7"><use href="#dome" transform="translate(290 800) scale(.72)"/><use href="#dome" transform="translate(710 800) scale(.72)"/><use href="#mina" transform="translate(206 860) scale(.82)"/><use href="#mina" transform="translate(794 860) scale(.82)"/><path d="M180 800H820V1000H180Z"/></g>
+    <g fill="#04302a"><use href="#dome" transform="translate(500 700) scale(1.24)"/><use href="#fin" transform="translate(500 496) scale(1.1)"/><path d="M362 696H638V1000H362Z"/>
+      <use href="#dome" transform="translate(342 800) scale(.5)"/><use href="#dome" transform="translate(658 800) scale(.5)"/><use href="#fin" transform="translate(342 720) scale(.6)"/><use href="#fin" transform="translate(658 720) scale(.6)"/>
+      <use href="#mina" transform="translate(262 900) scale(1.04)"/><use href="#mina" transform="translate(738 900) scale(1.04)"/><path d="M180 798H820V1000H180Z"/></g>
+    <g fill="#ffd980"><path id="w" d="M392 780V746C392 730 406 726 412 714C418 726 432 730 432 746V780Z"/><use href="#w" x="62"/><use href="#w" x="114"/><use href="#w" x="176"/></g>
+  </g>
+  <!-- open Quran on a rehal -->
+  <ellipse cx="500" cy="985" rx="330" ry="26" fill="#011711" opacity=".7"/>
+  <g transform="translate(500 846)">
+    <path d="M-190 18 70 140H140L-120 4ZM190 18-70 140H-140L120 4Z" fill="#7a4520"/><path d="M-190 18 70 140H92L-174 14ZM190 18-70 140H-92L174 14Z" fill="#a9682f"/>
+    <path d="M0 34C-70 -10 -180 -14 -262 8V-96C-180 -122 -70 -112 0 -70C70 -112 180 -122 262 -96V8C180 -14 70 -10 0 34Z" fill="#0a4a3c" stroke="url(#au)" stroke-width="7"/>
+    <path d="M0 18C-66 -22 -168 -28 -244 -8V-106C-168 -130 -66 -118 0 -76Z" fill="url(#pg)"/><path d="M0 18C66 -22 168 -28 244 -8V-106C168 -130 66 -118 0 -76Z" fill="url(#pg)"/>
+    <path d="M0 -76V18" stroke="#b9975a" stroke-width="5"/>
+    <g fill="none" stroke="#d9a441" stroke-width="3"><path d="M-18 -4C-76 -36 -160 -42 -228 -26V-94C-160 -112 -76 -102 -18 -70Z"/><path d="M18 -4C76 -36 160 -42 228 -26V-94C160 -112 76 -102 18 -70Z"/></g>
+    <g fill="none" stroke="#4b4232" stroke-width="5" stroke-linecap="round" opacity=".62"><path id="l" d="M-34 -58C-86 -86 -156 -94 -212 -80" stroke-dasharray="26 11 44 12 18 10"/><use href="#l" y="17"/><use href="#l" y="34"/><g transform="scale(-1 1)"><use href="#l"/><use href="#l" y="17"/><use href="#l" y="34"/></g></g>
+  </g>
+  <use href="#lan" transform="translate(72 330)"/><use href="#lan" transform="translate(928 250)"/>
+</svg>
+<div class="tx"><div class="k">ডেমো কুরআন একাডেমি</div><h1>কুরআন শিখুন <span>ঘরে বসেই</span></h1><p>তাজবীদসহ সহজ অনলাইন কোর্স, সব বয়সের জন্য</p><span class="b">ভর্তি চলছে</span></div>
+<script>if (location.search === "?m") document.body.className = "m"</script>
+</body></html>

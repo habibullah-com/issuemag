@@ -1,0 +1,38 @@
+{
+  "_help": [
+    "Home page ad slots. An empty list shows an 'advertise here' box that opens the বিজ্ঞাপন দিন panel.",
+    "sponsor  = logo for an issue (home page beside the newest issue + that issue's page). img height ~112px, transparent PNG. Add \"issue\": \"<issue file>\" to tie it to one issue.",
+    "native   = one line among the newest issue's articles (img 16:9, e.g. 560x315, plus \"text\")",
+    "showcase = big banner on the last home section (img 2400x640, optional img_m 1200x900 for phones, optional \"video\": \"/assets/ads/x.mp4\" silent, img is its poster)",
+    "download = big banner above the PDF download buttons in the issue popup (img 2400x1200, keep the words in the middle 2/3 of the height; optional img_m 1200x1200 for phones)",
+    "reader   = end of every article (img 16:9, e.g. 1200x675, plus \"text\")",
+    "Each ad: {\"id\": \"brand-dec\", \"name\": \"Brand\", \"img\": \"/assets/ads/brand.jpg\", \"url\": \"https://brand.com\", \"text\": \"one line\", \"from\": \"2026-12-01\", \"to\": \"2026-12-31\", \"weight\": 1}",
+    "Several ads in one slot take turns; weight 2 = shown twice as often. After 'to' the ad disappears by itself. Pictures/videos must be uploaded to /assets/ads/.",
+    "Views/clicks per id are on /api/stats. Sponsor's private report link: on the server run  issuemag-subs adlink <id>",
+    "A url like https://issuemag.bd/#songkha opens that panel on the site. contact/email/whatsapp are shown in the বিজ্ঞাপন দিন panel."
+  ],
+  "contact": "https://www.facebook.com/issuemag.bd",
+  "email": "",
+  "whatsapp": "",
+  "sponsor": [],
+  "native": [],
+  "showcase": [
+    {
+      "id": "demo-issue",
+      "name": "ইস্যু: সব সংখ্যা (ডেমো বিজ্ঞাপন)",
+      "img": "/assets/ads/demo-issue-d.jpg",
+      "img_m": "/assets/ads/demo-issue-m.jpg",
+      "url": "https://issuemag.bd/#songkha"
+    }
+  ],
+  "download": [
+    {
+      "id": "demo-quran",
+      "name": "কুরআন শিখুন ঘরে বসেই (ডেমো বিজ্ঞাপন)",
+      "img": "/assets/ads/demo-quran-d.jpg",
+      "img_m": "/assets/ads/demo-quran-m.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
+  "reader": []
+}

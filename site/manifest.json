@@ -1,0 +1,14 @@
+{
+  "name": "ইস্যু — সমসাময়িক ইস্যুর গভীরে",
+  "short_name": "ইস্যু",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {"src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

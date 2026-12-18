@@ -1,0 +1,3 @@
+# the PDFs and e-books live on the main server; files present here are served from here
+/pdf/*   https://issuemag.bd/pdf/:splat   302
+/epub/*  https://issuemag.bd/epub/:splat  302
