@@ -4,8 +4,11 @@
     "sponsor  = logo for an issue (home page beside the newest issue + that issue's page). img height ~112px, transparent PNG. Add \"issue\": \"<issue file>\" to tie it to one issue.",
     "native   = one line among the newest issue's articles (img 16:9, e.g. 560x315, plus \"text\")",
     "showcase = big banner on the last home section (img 2400x640, optional img_m 1200x900 for phones, optional \"video\": \"/assets/ads/x.mp4\" silent, img is its poster)",
+    "latest   = wide strip under the current issue, second home section (img 2400x400, optional img_m 1200x600 for phones)",
+    "timeline = cards between the covers of the 3D timeline, one after every third issue (img 800x1131, the shape of a cover; \"text\" is read out to blind visitors)",
     "download = big banner above the PDF download buttons in the issue popup (img 2400x1200, keep the words in the middle 2/3 of the height; optional img_m 1200x1200 for phones)",
-    "reader   = end of every article (img 16:9, e.g. 1200x675, plus \"text\")",
+    "feed     = blog home: looks like a post in the list (after the 3rd, then every 5th) and a card in the side column (img 1200x750 without words, plus \"text\" = headline and \"desc\" = one or two lines)",
+    "reader   = inside long articles and at the end of every article (img 1200x750, plus \"text\")",
     "Each ad: {\"id\": \"brand-dec\", \"name\": \"Brand\", \"img\": \"/assets/ads/brand.jpg\", \"url\": \"https://brand.com\", \"text\": \"one line\", \"from\": \"2026-12-01\", \"to\": \"2026-12-31\", \"weight\": 1}",
     "Several ads in one slot take turns; weight 2 = shown twice as often. After 'to' the ad disappears by itself. Pictures/videos must be uploaded to /assets/ads/.",
     "Views/clicks per id are on /api/stats. Sponsor's private report link: on the server run  issuemag-subs adlink <id>",
@@ -25,6 +28,38 @@
       "url": "https://issuemag.bd/#songkha"
     }
   ],
+  "latest": [
+    {
+      "id": "demo-quran-strip",
+      "name": "কুরআন শিখুন ঘরে বসেই (ডেমো বিজ্ঞাপন)",
+      "img": "/assets/ads/demo-quran-strip-d.jpg",
+      "img_m": "/assets/ads/demo-quran-strip-m.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "demo-time-1",
+      "name": "ডেমো যাকাত ক্যালকুলেটর",
+      "text": "যাকাতের হিসাব এক মিনিটে",
+      "img": "/assets/ads/demo-time-1.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-time-2",
+      "name": "ডেমো ইসলামি বইঘর",
+      "text": "ইসলামি বই ঘরে বসেই",
+      "img": "/assets/ads/demo-time-2.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-time-3",
+      "name": "ডেমো আরবি স্কুল",
+      "text": "আরবি শিখুন শূন্য থেকে",
+      "img": "/assets/ads/demo-time-3.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
   "download": [
     {
       "id": "demo-quran",
@@ -34,5 +69,56 @@
       "url": "https://issuemag.bd/#bigyapon"
     }
   ],
-  "reader": []
+  "feed": [
+    {
+      "id": "demo-feed-1",
+      "name": "ডেমো যাকাত ক্যালকুলেটর",
+      "text": "যাকাতের হিসাব মিলিয়ে নিন এক মিনিটে",
+      "desc": "সোনা, রুপা, নগদ আর ব্যবসার মাল: সব এক জায়গায় লিখুন, কত যাকাত আসে সঙ্গে সঙ্গে দেখুন।",
+      "img": "/assets/ads/demo-feed-1.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-feed-2",
+      "name": "ডেমো ইসলামি বইঘর",
+      "text": "পছন্দের ইসলামি বই এখন ঘরে বসেই",
+      "desc": "তাফসির, সিরাত, ইতিহাস আর শিশুদের বই এক জায়গায়, সারা দেশে ডেলিভারি।",
+      "img": "/assets/ads/demo-feed-2.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-feed-3",
+      "name": "ডেমো আরবি স্কুল",
+      "text": "আরবি শিখুন একদম শূন্য থেকে",
+      "desc": "সহজ অনলাইন ক্লাস, সব বয়সের জন্য। প্রথম ক্লাস ফ্রি।",
+      "img": "/assets/ads/demo-feed-3.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
+  "reader": [
+    {
+      "id": "demo-reader-1",
+      "name": "ডেমো যাকাত ক্যালকুলেটর",
+      "text": "যাকাতের হিসাব মিলিয়ে নিন এক মিনিটে",
+      "desc": "সোনা, রুপা, নগদ আর ব্যবসার মাল: সব এক জায়গায় লিখুন, কত যাকাত আসে সঙ্গে সঙ্গে দেখুন।",
+      "img": "/assets/ads/demo-feed-1.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-reader-2",
+      "name": "ডেমো ইসলামি বইঘর",
+      "text": "পছন্দের ইসলামি বই এখন ঘরে বসেই",
+      "desc": "তাফসির, সিরাত, ইতিহাস আর শিশুদের বই এক জায়গায়, সারা দেশে ডেলিভারি।",
+      "img": "/assets/ads/demo-feed-2.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-reader-3",
+      "name": "ডেমো আরবি স্কুল",
+      "text": "আরবি শিখুন একদম শূন্য থেকে",
+      "desc": "সহজ অনলাইন ক্লাস, সব বয়সের জন্য। প্রথম ক্লাস ফ্রি।",
+      "img": "/assets/ads/demo-feed-3.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ]
 }

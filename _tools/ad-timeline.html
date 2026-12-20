@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Demo Islamic ads for the 3D timeline, in the magazine's own colours and cover shape. Render 800x1131: ?1 ?2 ?3 -> site/assets/ads/demo-time-{1,2,3}.jpg
+     ?1w ?2w ?3w = 1200x750, art only -> demo-feed-{1,2,3}.jpg (the blog pages print the words themselves, like an article) -->
+<html lang="bn"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"LP Kartik";src:url("../site/fonts/LPKartik-Bold.woff2") format("woff2");font-weight:700}
+  *{box-sizing:border-box;margin:0}
+  body{position:relative;overflow:hidden;width:800px;height:1131px;font-family:"Hind Siliguri",sans-serif;--ln:#fff;color:#fff}
+  svg{position:absolute;left:0;top:0;width:800px;height:1131px}
+  .tx{position:absolute;left:60px;right:60px;bottom:70px;text-align:center}
+  h1{font-family:"LP Kartik";font-weight:700;font-size:100px;line-height:1.2;white-space:nowrap}
+  h1 span{display:block}
+  p{font-size:38px;font-weight:500;line-height:1.45;margin-top:16px}
+  .b{display:inline-block;margin-top:30px;padding:18px 48px;border-radius:99px;font-size:38px;font-weight:700}
+  .k{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:34px;font-weight:600}
+  .a,.b1,.c{display:none}
+  .v1{background:radial-gradient(90% 60% at 50% 34%,#4a0a16 0%,#1a1012 55%,#111 100%)} .v1 .a{display:block} .v1 h1 span{color:#ff3b5c} .v1 .b{background:#d20023} .v1 p{color:#e6dcdd}
+  .v2{background:radial-gradient(90% 60% at 50% 32%,#f0143a 0%,#c10020 55%,#8f0c22 100%)} .v2 .b1{display:block} .v2 .b{background:#fff;color:#c10020}
+  .v3{background:#fff;color:#121212;--ln:#d20023} .v3 .c{display:block} .v3 h1 span{color:#d20023} .v3 .b{background:#121212;color:#fff} .v3 p{color:#444}
+  body.w{width:1200px;height:750px} .w svg{width:1200px;height:750px} .w .tx,.w .k{display:none}
+</style></head><body>
+<svg viewBox="0 0 800 1131"><defs>
+  <pattern id="g" width="134" height="134" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--ln)" stroke-width="1.6" opacity=".13" transform="scale(.893)">
+    <rect x="40" y="40" width="70" height="70"/><rect x="40" y="40" width="70" height="70" transform="rotate(45 75 75)"/>
+    <path d="M75 25.5V0M75 124.5V150M25.5 75H0M124.5 75H150M40 40 0 0M110 40 150 0M40 110 0 150M110 110 150 150"/><circle cx="75" cy="75" r="17"/></g></pattern>
+  <g id="coin"><path d="M-130 0V34A130 44 0 0 0 130 34V0Z" fill="#b3001e"/><g stroke="#7d0a1d" stroke-width="5"><path d="M-104 28V56M-70 37V66M-34 42V72M0 44V76M34 42V72M70 37V66M104 28V56"/></g><ellipse rx="130" ry="44" fill="#ff5470"/><ellipse rx="98" ry="31" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"/></g>
+</defs><rect x="-200" width="1200" height="1131" fill="url(#g)"/>
+  <g class="a" transform="translate(0 -10)"><circle cx="400" cy="330" r="214" fill="#d20023" opacity=".16"/>
+    <path d="M470 168A150 150 0 1 0 548 366A122 122 0 1 1 470 168Z" fill="#fff"/><path d="M560 196l13 32 34 3-26 22 8 34-29-18-29 18 8-34-26-22 34-3Z" fill="#ff5470"/>
+    <use href="#coin" transform="translate(400 560)"/><use href="#coin" transform="translate(408 516)"/><use href="#coin" transform="translate(394 472)"/></g>
+  <g class="b1" transform="translate(400 560)"><ellipse cy="22" rx="300" ry="24" fill="#000" opacity=".28"/>
+    <g><rect x="-250" y="-72" width="500" height="84" rx="10" fill="#141414"/><rect x="-232" y="-60" width="482" height="60" fill="#f4f1ee"/><path d="M-232 -45H250M-232 -30H250M-232 -15H250" stroke="#cfc8c4" stroke-width="3"/><rect x="-250" y="-72" width="60" height="84" rx="10" fill="#141414"/></g>
+    <g transform="rotate(-2) translate(14 -84)"><rect x="-216" y="-72" width="432" height="80" rx="10" fill="#fff"/><rect x="-216" y="-60" width="414" height="56" fill="#efe9e6"/><path d="M-216 -46H198M-216 -32H198M-216 -18H198" stroke="#cfc8c4" stroke-width="3"/><rect x="156" y="-72" width="60" height="80" rx="10" fill="#fff"/></g>
+    <g transform="translate(0 -172)"><path d="M0 20C-70 -26 -170 -30 -250 -6V-166C-170 -192 -70 -180 0 -132C70 -180 170 -192 250 -166V-6C170 -30 70 -26 0 20Z" fill="#141414"/>
+      <path d="M0 2C-66 -40 -160 -44 -232 -22V-176C-160 -200 -66 -190 0 -140Z" fill="#fff"/><path d="M0 2C66 -40 160 -44 232 -22V-176C160 -200 66 -190 0 -140Z" fill="#f4f1ee"/>
+      <g fill="none" stroke="#c10020" stroke-width="6" stroke-linecap="round" opacity=".55"><path id="l" d="M-34 -118C-84 -152 -148 -162 -202 -150"/><use href="#l" y="30"/><use href="#l" y="60"/><use href="#l" y="90"/><g transform="scale(-1 1)"><use href="#l"/><use href="#l" y="30"/><use href="#l" y="60"/><use href="#l" y="90"/></g></g></g></g>
+  <g class="c" transform="translate(400 372)"><g fill="#d20023"><rect x="-176" y="-176" width="352" height="352" rx="10"/><rect x="-176" y="-176" width="352" height="352" rx="10" transform="rotate(45)"/></g>
+    <g fill="none" stroke="#fff" stroke-width="4" opacity=".6"><rect x="-156" y="-156" width="312" height="312" rx="6"/><rect x="-156" y="-156" width="312" height="312" rx="6" transform="rotate(45)"/></g><circle r="140" fill="#fff"/>
+    <text y="30" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="600" font-size="92" fill="#121212" direction="rtl">ا ب ت</text></g>
+</svg>
+<div class="k"></div><div class="tx"><h1></h1><p></p><span class="b"></span></div>
+<script>
+const T = {1: ["ডেমো যাকাত ক্যালকুলেটর", "যাকাতের হিসাব <span>এক মিনিটে</span>", "সোনা, রুপা, নগদ: সব এক জায়গায়", "হিসাব করুন"],
+  2: ["ডেমো ইসলামি বইঘর", "ইসলামি বই <span>ঘরে বসেই</span>", "হাজারো বই, সারা দেশে ডেলিভারি", "বই দেখুন"],
+  3: ["ডেমো আরবি স্কুল", "আরবি শিখুন <span>শূন্য থেকে</span>", "সহজ অনলাইন ক্লাস, সব বয়সের জন্য", "ফ্রি ক্লাস করুন"]};
+const q = location.search.slice(1) || "1", n = q[0]; document.body.className = "v" + n + (q[1] ? " w" : "");
+if (q[1]) document.querySelector("svg").setAttribute("viewBox", "-56 84 912 570");
+["k", "h1", "p", "b"].forEach((c, i) => { document.querySelector(i === 1 || i === 2 ? c : "." + c).innerHTML = T[n][i]; });
+</script></body></html>

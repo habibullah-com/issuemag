@@ -1,0 +1,5 @@
+{
+  "_help": "Blog home side box. picks = সম্পাদকের বাছাই, in order (\"<issue file>/<article no>\"). popular = used only when the live read counts (/api/views) cannot be reached; copied from them on 2026-12-20.",
+  "picks": ["issue-05-2022-05-hefazat/13", "issue-03-2022-02-close-up/7", "issue-04-2022-03-russia-ukraine/2", "issue-06-2022-12-world-cup/1", "issue-02-2022-02-al-buti/2"],
+  "popular": ["issue-09-2024-07-quota-movement/1", "issue-extra-01-2022-03-kashmir-files/1", "issue-07-2023-04-bidyanondo/1", "issue-08-2023-11-palestine/1", "issue-00-2022-01-toha/1"]
+}

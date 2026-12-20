@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Demo Islamic ad for the download screen. Render: ?d = 2400x1200 (desktop), ?m = 1200x1200 (phone) -> site/assets/ads/demo-quran-{d,m}.jpg -->
+<!-- Demo Islamic ad for the download screen. Render: ?d = 2400x1200 (desktop), ?m = 1200x1200 (phone) -> site/assets/ads/demo-quran-{d,m}.jpg
+     ?s = 2400x320 strip, ?t = 1200x600 (phone strip) -> demo-quran-strip-{d,m}.jpg -->
 <html lang="bn"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +21,13 @@
   .m .art{right:310px;top:10px;width:580px;height:580px}
   .m .tx{left:0;top:auto;bottom:62px;transform:none;width:100%;text-align:center}
   .m .k{font-size:38px}.m h1{font-size:112px;margin-top:4px}.m p{font-size:42px;margin-top:10px}.m .b{font-size:42px;padding:18px 50px;margin-top:22px}
+  body.s{height:320px;background:radial-gradient(50% 160% at 84% 50%,#0f6b55 0%,#07473a 48%,#03271f 100%)}
+  .s .art{right:110px;top:-12px;width:410px;height:410px}
+  .s .tx{left:90px;width:1120px}.s .k{font-size:34px}.s h1{font-size:100px;white-space:nowrap;margin-top:2px}.s h1 span{display:inline}.s p{font-size:38px;margin-top:2px}
+  .s .b{position:absolute;left:1270px;top:50%;transform:translateY(-50%);margin:0;white-space:nowrap;font-size:46px;padding:26px 60px}
+  body.t{width:1200px;height:600px;background:radial-gradient(70% 110% at 80% 50%,#0f6b55 0%,#07473a 48%,#03271f 100%)}
+  .t .art{right:-40px;top:60px;width:540px;height:540px}
+  .t .tx{left:60px;width:660px}.t .k{font-size:34px}.t h1{font-size:100px;white-space:nowrap;margin-top:4px}.t p{font-size:32px;white-space:nowrap;margin-top:8px}.t .b{font-size:38px;padding:16px 42px;margin-top:20px}
 </style></head><body>
 <svg class="pat"><defs>
   <pattern id="g" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e9c777" stroke-width="1.8" opacity=".2">
@@ -66,5 +74,5 @@
   <use href="#lan" transform="translate(72 330)"/><use href="#lan" transform="translate(928 250)"/>
 </svg>
 <div class="tx"><div class="k">ডেমো কুরআন একাডেমি</div><h1>কুরআন শিখুন <span>ঘরে বসেই</span></h1><p>তাজবীদসহ সহজ অনলাইন কোর্স, সব বয়সের জন্য</p><span class="b">ভর্তি চলছে</span></div>
-<script>if (location.search === "?m") document.body.className = "m"</script>
+<script>document.body.className = location.search.slice(1)</script>
 </body></html>
