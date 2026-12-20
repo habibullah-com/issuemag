@@ -920,6 +920,7 @@
   html[data-theme="dark"] .ip-bar .l-light{display:none}
   html[data-theme="dark"] .ip-bar .l-dark{display:block}
   .issue-view{overflow-x:hidden}
+  html.sheet-open .issue-view{z-index:72} html.sheet-open .flip-face{z-index:73}     /* opened from a panel: the issue stands on top of it */
   html:not([data-theme="dark"]) .issue-view.ready .ip-mark{opacity:.07;filter:invert(1)}
   .ip-crumb{display:flex;align-items:center;gap:8px;margin:0 auto 0 18px;font-size:.92rem;font-weight:600;color:var(--iv-muted)}
   .ip-crumb i{font-style:normal;opacity:.6}
@@ -1985,8 +1986,8 @@ document.addEventListener("keydown", e => {
   }
   if (onlineOpen) { if (e.key === "Escape") closeOnline(); return; }
   if (bookOpen) { if (book.classList.contains("show")) Book.key(e); return; }
+  if (openIssue) { if (e.key === "Escape") closeIssueView(); return; }     // before the panel: it may stand on top of one
   if (sheetOpen) { if (e.key === "Escape") closeSheet(); return; }
-  if (openIssue) { if (e.key === "Escape") closeIssueView(); return; }
   if (e.key === "/" && !e.target.closest("input,textarea")) { e.preventDefault(); openSheet("khujun"); return; }
   if (pageKey(e)) return;
   if (e.target.closest(".tabs")) return;
@@ -2153,7 +2154,7 @@ function updateInert(){
   issueView.inert = !!(readerOpen || onlineOpen || bookOpen);
   book.inert = !!(readerOpen || onlineOpen);
   online.inert = !!readerOpen;
-  sheet.inert = !!readerOpen;
+  sheet.inert = !!(readerOpen || openIssue || onlineOpen || bookOpen);
 }
 const shareUrl = (it, n) => `${location.origin}/i/${it.file}/${n ? n + "/" : ""}`;
 async function share(url, title){
@@ -2938,7 +2939,7 @@ function closeIssueView(fromPop = false){
     stage.classList.remove("reading");
     openIssue = null; srcCard = null; busy = false;
     updateInert(); setTitle();
-    if (card) card.focus({preventScroll: true});
+    if (card) (card.closest("button,a") || card).focus({preventScroll: true});
   };
   if (!fromPop) {
     if (pushed) history.back(); else history.replaceState(null, "", location.pathname);
@@ -2986,7 +2987,8 @@ addEventListener("popstate", () => {
   if (readerOpen && !n) closeReader(true);
   if (onlineOpen && sub !== "porun" && !n) closeOnline(true);
   if (bookOpen && (bookOpen.file !== f || (sub !== "boi" && sub !== "porun" && !n))) closeBook(true);
-  if (sheetOpen && f !== sheetOpen && !n) closeSheet(true);
+  if (sheetOpen && !openIssue && !sub && issueOf(f)) { openIssueView(issueOf(f), sheetCover(f), false); pushed = true; return; }
+  if (sheetOpen && f !== sheetOpen && !n && !(openIssue && openIssue.file === f)) closeSheet(true);
   if (bookOpen) { if (sub === "porun" && !onlineOpen) openOnline(bookOpen, false); else if (n && !readerOpen) openReader(bookOpen, n, false); return; }
   if (onlineOpen && onlineOpen.file === f && !openIssue) { if (n && !readerOpen) openReader(onlineOpen, n, false); return; }   // the reader stands alone
   if (openIssue && openIssue.file !== f) {
@@ -3410,12 +3412,8 @@ function closeSheet(fromPop = false){
   if (!fromPop) { if (sheetPushed) history.back(); else history.replaceState(null, "", location.pathname); }
   updateInert(); setTitle(); backTo(sheetReturn);
 }
-/* from a panel to an issue: the panel's history entry becomes the home page */
-function chooseIssue(f, sub){
-  closeSheet(true);
-  history.replaceState(null, "", location.pathname);
-  openIssueFile(f, sub, true);
-}
+/* an issue clicked inside a panel flips up from that very cover and covers the panel; closing it (or Back) returns to the panel, still where it was */
+const sheetCover = f => sheet.querySelector(`[data-f="${f}"] img,a[href="#${f}"] img`);
 function showAuthor(k){
   const au = AUTH.find(a => a.k === k); if (!au) return;
   const body = sheet.querySelector(".sh-body");
@@ -3428,7 +3426,7 @@ function showAuthor(k){
 }
 sheet.addEventListener("click", e => {
   if (e.target.closest("[data-top]")) { sheet.scrollTo({top: 0, behavior: reduceMotion ? "auto" : "smooth"}); return; }
-  const t = e.target.closest(".sh-close,[data-sheet],[data-info],[data-n],.sh-issue,.sh-au,.sh-soon,.sh-home,.sh-theme");
+  const t = e.target.closest(".sh-close,[data-sheet],[data-info],[data-n],.sh-issue,a[href^='#issue-']:not([href*='/']),.sh-au,.sh-soon,.sh-home,.sh-theme");
   if (!t) return;
   if (t.tagName === "A") e.preventDefault();      // our own ad: opens the panel right here
   if (t.classList.contains("sh-close") && !t.dataset.sheet) { clickSound(); closeSheet(); return; }
@@ -3437,7 +3435,7 @@ sheet.addEventListener("click", e => {
   if (t.dataset.sheet) openSheet(t.dataset.sheet);
   else if (t.dataset.info) showInfo(t.dataset.info);
   else if (t.dataset.n) openReader(issueOf(t.dataset.i), +t.dataset.n);
-  else if (t.classList.contains("sh-issue")) chooseIssue(t.dataset.f, t.dataset.sub);
+  else if (t.dataset.f || t.hash) openIssueView(issueOf(t.dataset.f || t.hash.slice(1)), t.querySelector("img"));
   else if (t.classList.contains("sh-au")) showAuthor(t.dataset.k);
   else if (t.classList.contains("sh-soon")) toast(`${t.dataset.soon} শীঘ্রই আসছে`);
   else if (t.classList.contains("sh-home")) closeSheet();
