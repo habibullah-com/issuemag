@@ -8,7 +8,9 @@
     "timeline = cards between the covers of the 3D timeline, one after every third issue (img 800x1131, the shape of a cover; \"text\" is read out to blind visitors)",
     "download = big banner above the PDF download buttons in the issue popup (img 2400x1200, keep the words in the middle 2/3 of the height; optional img_m 1200x1200 for phones)",
     "feed     = blog home: looks like a post in the list (after the 3rd, then every 5th) and a card in the side column (img 1200x750 without words, plus \"text\" = headline and \"desc\" = one or two lines)",
-    "reader   = inside long articles and at the end of every article (img 1200x750, plus \"text\")",
+    "reader   = inside articles, after the first few paragraphs (img 1200x750, plus \"text\")",
+    "banner   = big banner at the end of every article, and another one above the footer of articles and the blog home (img 2400x600, optional img_m 1200x600 for phones)",
+    "partner  = the Sponsored strip under the infographics, up to five side by side (\"name\", \"role\" = Title Sponsor, Designer ..., img = square logo or portrait, transparent PNG/SVG/WebP ~240px)",
     "Each ad: {\"id\": \"brand-dec\", \"name\": \"Brand\", \"img\": \"/assets/ads/brand.jpg\", \"url\": \"https://brand.com\", \"text\": \"one line\", \"from\": \"2026-12-01\", \"to\": \"2026-12-31\", \"weight\": 1}",
     "Several ads in one slot take turns; weight 2 = shown twice as often. After 'to' the ad disappears by itself. Pictures/videos must be uploaded to /assets/ads/.",
     "Views/clicks per id are on /api/stats. Sponsor's private report link: on the server run  issuemag-subs adlink <id>",
@@ -92,6 +94,66 @@
       "text": "আরবি শিখুন একদম শূন্য থেকে",
       "desc": "সহজ অনলাইন ক্লাস, সব বয়সের জন্য। প্রথম ক্লাস ফ্রি।",
       "img": "/assets/ads/demo-feed-3.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
+  "partner": [
+    {
+      "id": "demo-partner-1",
+      "name": "Demo Foundation",
+      "role": "Title Sponsor",
+      "img": "/assets/ads/demo-partner-1.svg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-partner-2",
+      "name": "Demo Design Studio",
+      "role": "Designer",
+      "img": "/assets/ads/demo-partner-2.svg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-partner-3",
+      "name": "Demo Research Center",
+      "role": "Research Partner",
+      "img": "/assets/ads/demo-partner-3.svg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-partner-4",
+      "name": "Demo Media House",
+      "role": "Media Partner",
+      "img": "/assets/ads/demo-partner-4.svg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-partner-5",
+      "name": "Demo Tech",
+      "role": "Web Partner",
+      "img": "/assets/ads/demo-partner-5.svg",
+      "url": "https://issuemag.bd/#bigyapon"
+    }
+  ],
+  "banner": [
+    {
+      "id": "demo-banner-1",
+      "name": "ডেমো যাকাত ক্যালকুলেটর",
+      "img": "/assets/ads/demo-banner-1-d.jpg",
+      "img_m": "/assets/ads/demo-banner-1-m.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-banner-2",
+      "name": "ডেমো ইসলামি বইঘর",
+      "img": "/assets/ads/demo-banner-2-d.jpg",
+      "img_m": "/assets/ads/demo-banner-2-m.jpg",
+      "url": "https://issuemag.bd/#bigyapon"
+    },
+    {
+      "id": "demo-banner-3",
+      "name": "ডেমো আরবি স্কুল",
+      "img": "/assets/ads/demo-banner-3-d.jpg",
+      "img_m": "/assets/ads/demo-banner-3-m.jpg",
       "url": "https://issuemag.bd/#bigyapon"
     }
   ],
