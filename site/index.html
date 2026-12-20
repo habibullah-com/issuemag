@@ -1200,8 +1200,11 @@
   .pg-time.fly::before{display:none}
   .fly .pg-in::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 40% at 50% 56%,var(--tl-glow),transparent)}   /* light at the horizon */
   .tl-floor i{position:absolute;left:50%;top:92%;width:1800px;height:3100px;margin-left:-900px;transform-origin:50% 0;will-change:transform;
-    background:linear-gradient(90deg,transparent calc(50% - 3px),var(--red) 0 calc(50% + 3px),transparent 0),repeating-linear-gradient(180deg,var(--tl-ln) 0 3px,transparent 0 250px);
+    background:repeating-linear-gradient(180deg,var(--tl-ln) 0 3px,transparent 0 250px);
     -webkit-mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
+  .tl-floor i::before{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;height:var(--end,100%);background:var(--red)}   /* --end: where it meets the last year sign */
+  .fly .tl-end span{transform:translate(-50%,calc(var(--cvh) * .5 + 70px))}     /* under the last cover's date and title */
+  @media (max-height:700px) and (min-width:701px){ .tl{--cvh:36vh} }
   .pg-time{--tl-ln:rgba(210,0,35,.16);--tl-glow:rgba(255,45,85,.16)}
   html[data-theme="dark"] .pg-time{--tl-ln:rgba(255,84,112,.22);--tl-glow:rgba(210,0,35,.34)}
   .fly .tl-rail{display:flex;gap:6px;position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,26px);z-index:2;width:max-content;margin:0 auto;padding:5px;border-radius:999px;
@@ -3758,7 +3761,7 @@ SHEETS.nepothye = {title: "নেপথ্যে", render(body){
     <section class="nb-num"></section>
     <section class="nb-how"><h2 class="nb-up">একটি ইস্যু <span>যেভাবে জন্মায়</span></h2>
       ${steps.map(([bg, fg, h, p, im], i) => `<article class="nb-step" style="--i:${i};--bg:${bg};--fg:${fg}"><div><h3>${h}</h3><p>${p}</p></div><div class="nb-pile" aria-hidden="true">${im.map((s, k) => `<img src="${s}" style="--x:${[-1, 1, 0][k]}" alt="" loading="lazy" decoding="async">`).join("")}</div></article>`).join("")}</section>
-    <section class="nb-team"><h2 class="nb-up">মলাটের <span>পেছনের মানুষ</span></h2><p class="nb-up" style="--i:1">নাম কমই ছাপা হয়, কাজটা থাকে প্রতিটি পাতায়।</p><div class="nb-men"></div></section>
+    <section class="nb-team"><h2 class="nb-up">মলাটের <span>পেছনের মানুষ</span></h2><p class="nb-up" style="--i:1">নাম কমই ছাপা হয়, কাজটা থাকে প্রতিটি পাতায়। (ছবিগুলো প্রতীকী)</p><div class="nb-men"></div></section>
     <section class="nb-vow">${[["কারও মুখপাত্র নই", "কোনো ব্যক্তি, গোষ্ঠী বা রাজনৈতিক পক্ষের প্রভাবে বা আশীর্বাদে এই আয়োজন শুরু হয়নি।"], ["বিদ্বেষ ছড়াই না", "কোনো বিষয় বা কারও বিরুদ্ধে বিদ্বেষ কিংবা হিংসা উসকে দেওয়া ইস্যুর উদ্দেশ্য নয়।"], ["সবার জন্য, বিনামূল্যে", "লেখাগুলো সংরক্ষণ আর এর দ্বারা উপকারই উদ্দেশ্য। তাই প্রতিটি সংখ্যা বিনামূল্যে।"]].map(([h, p], i) => `<div class="nb-up" style="--i:${i}"><h3>${h}</h3><p>${p}</p></div>`).join("")}</section>
     <section class="nb-join ink"><h2 class="nb-up">পরের ইস্যুটা <span>আপনারও</span></h2><p class="nb-up" style="--i:1">চলমান ইস্যু নিয়ে ভালো কোনো লেখা চোখে পড়েছে? লিংকটা আমাদের পাঠান। ম্যাগাজিন তৈরির ভার বইতে চাইলে বিজ্ঞাপন দিন।</p>
       <div class="nb-up" style="--i:2"><a class="btn-w" href="https://www.facebook.com/issuemag.bd" target="_blank" rel="noopener">লেখার লিংক পাঠান</a><a class="btn-o" href="#bigyapon">বিজ্ঞাপন দিন</a></div></section>`;
@@ -3882,7 +3885,7 @@ function renderTimeline(){
   let h = "", k = 0;
   const li = (cls, z, inner, c = "") => `<li class="${cls}" data-z="${z}" style="--d:${Math.max(0, z)}${c}">${inner}</li>`;
   ISSUES.forEach((it, j) => {
-    if (!years.some(y => y[0] === it.y)) { years.push([it.y, k]); h += li("tl-yr", k - .55, `<span>${bnNum(it.y)}</span>`); }
+    if (!years.some(y => y[0] === it.y)) { years.push([it.y, k]); if (j < ISSUES.length - 1) h += li("tl-yr", k - .55, `<span>${bnNum(it.y)}</span>`); }
     const when = `${MONTHS[it.m - 1]} ${bnNum(it.y)}`, src = `/assets/covers/${it.file}`;
     h += li("tl-is", k++, `<button type="button" class="tl-card" data-issue="${it.file}" aria-label="${esc(issueName(it))}: ${esc(it.topic)}, ${when}">
         <span class="cv"><img src="${src}-400.jpg${cv(it)}" srcset="${src}-400.jpg${cv(it)} 400w, ${src}-800.jpg${cv(it)} 800w" sizes="40vh" alt="" loading="lazy" decoding="async"></span>
@@ -3893,6 +3896,7 @@ function renderTimeline(){
         <span class="d">${esc(String(a.name || ""))}</span></a>`, ";--c:rgba(210,0,35,.6)");
     }
   });
+  h += li("tl-yr tl-end", k - 1, `<span>${bnNum(ISSUES[ISSUES.length - 1].y)}</span>`);     // the red line ends at this sign
   tlPg.querySelector(".tl").innerHTML = h;
   if (reduceMotion) return;
   tlItems = [...tlPg.querySelectorAll(".tl li")].map(el => ({el, z: +el.dataset.z, side: el.classList.contains("tl-yr") || +el.dataset.z === k - 1 ? 0 : +el.dataset.z % 2 ? 1 : -1}));
@@ -3922,6 +3926,7 @@ function tlFrame(t){
   tlCam += (to - tlCam) * e; tlX += (tlMouse - tlX) * e;
   if (Math.abs(to - tlCam) < .001) tlCam = to;
   const X = W < 700 ? W * .25 : Math.min(W * .23, H * .46);
+  const endY = -H * .045;                                                       // the last cover stands a little higher: room for its year sign
   for (const it of tlItems) {
     const d = it.z - tlCam, past = Math.max(0, -d), st = it.el.style;       // d: stops ahead of the camera
     const op = d > 0 ? Math.min(1, 1.5 - d * .26) : 1 - (past - .12) * 2.8;
@@ -3929,15 +3934,17 @@ function tlFrame(t){
     if (off !== it.off) { it.off = off; st.pointerEvents = off ? "none" : ""; if (off) st.opacity = 0; }   // still focusable: Tab brings it to the front
     if (off) continue;
     const turn = it.side ? -it.side * (6 + Math.min(1, Math.abs(d)) * 24 + past * 50) : 0;   // walls of a corridor; nearly flat when in front
-    st.transform = `translate3d(${(it.side * (X + past * 300)).toFixed(1)}px,0,${(-d * TL_GAP).toFixed(1)}px) rotateY(${turn.toFixed(2)}deg)`;
+    st.transform = `translate3d(${(it.side * (X + past * 300)).toFixed(1)}px,${it.z === tlLast ? endY.toFixed(1) : 0}px,${(-d * TL_GAP).toFixed(1)}px) rotateY(${turn.toFixed(2)}deg)`;
     st.opacity = Math.min(1, op).toFixed(3);
     st.zIndex = Math.round(500 - d * 10);
     if (Math.abs(d) < .5 && it.el.classList.contains("tl-ad")) tlAdSeen(it.el.firstElementChild);
   }
   tlPg.style.setProperty("--px", (50 + tlX * 5).toFixed(2) + "%");
-  const floor = tlPg.querySelector(".tl-floor i").style;
-  floor.opacity = Math.min(1, (tlLast - tlCam) * 1.3).toFixed(3);                  // the line ends where the newest issue stands
-  floor.transform = `translateZ(${(620 + ((tlCam + 10) * TL_GAP) % 250).toFixed(1)}px) rotateX(-90deg)`;
+  /* the floor lies lower than the sign (42% against signY), so on screen the line meets the sign at a point farther away than the sign itself */
+  const floor = tlPg.querySelector(".tl-floor i").style, z0 = 620 + ((tlCam + 10) * TL_GAP) % 250, sign = tlPg.querySelector(".tl-end span"), P = 1100;
+  const signY = H * .07 + endY + tlPg.querySelector(".tl-card .cv").offsetHeight / 2 + 70 + sign.offsetHeight / 2;
+  floor.setProperty("--end", Math.max(0, Math.min(3100, z0 + (P + (tlLast - tlCam) * TL_GAP) * (H * .42) / signY - P)).toFixed(0) + "px");
+  floor.transform = `translateZ(${z0.toFixed(1)}px) rotateX(-90deg)`;
   const yrs = [...tlPg.querySelectorAll(".tl-rail [data-z]")], now = yrs.filter(b => +b.dataset.z <= tlCam + .6).pop() || yrs[0];
   yrs.forEach(b => b.classList.toggle("on", b === now));
   if (tlPg.classList.contains("vis") && (to !== tlCam || Math.abs(tlMouse - tlX) > .002)) tlRAF = requestAnimationFrame(tlFrame);
