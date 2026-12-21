@@ -3513,7 +3513,7 @@ function navGo(name){
   if (!name) scrollTo(0, 0);                                  // home = the cover page
 }
 hdr.addEventListener("click", e => {
-  const t = e.target.closest("[data-sheet],[data-soon],a[href='/'],a.brand"); if (!t) return;
+  const t = e.target.closest("[data-sheet],[data-soon],nav a,a.brand"); if (!t) return;     // হোম / logo: any address (the live copy lives under /issuemag/)
   e.preventDefault(); clickSound();
   if (t.dataset.soon) toast(`${t.dataset.soon} শীঘ্রই আসছে`); else navGo(t.dataset.sheet || "");
 });
