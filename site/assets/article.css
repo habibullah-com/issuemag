@@ -1,7 +1,8 @@
 /* Static issue / article pages (/i/...): made by tools/build_pages.py for search engines and shared links. */
+@font-face{font-family:"SolaimanLipi";src:url("/fonts/SolaimanLipi.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"LP Kartik";src:url("/fonts/LPKartik-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{--bg:#fff;--fg:#121212;--muted:#5f5f5f;--rule:rgba(18,18,18,.14);--card:#f3f3f5;--red:#d20023;--red-text:#d20023;--say:#9d0e25;
-  --bn:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;--display:"LP Kartik","Noto Sans Bengali","Hind Siliguri",sans-serif}
+  --bn:"SolaimanLipi","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;--display:"LP Kartik","Noto Sans Bengali","Hind Siliguri",sans-serif}
 html[data-theme="dark"]{--bg:#121212;--fg:#f2f2f2;--muted:#a8a8a8;--rule:rgba(255,255,255,.14);--card:#1d1d1d;--say:#ff9aa9;--red-text:#ff5470;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--bn);background:var(--bg);color:var(--fg);line-height:1.8;-webkit-font-smoothing:antialiased}
